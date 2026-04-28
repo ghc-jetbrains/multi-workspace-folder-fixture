@@ -1,24 +1,13 @@
 <#
 .SYNOPSIS
-Generates a fixture project that reproduces a multi-workspace-folder
-amplification issue in the GitHub Copilot IntelliJ plugin / language server.
+Generates an IntelliJ-native multi-module fixture for IDE / language-server
+scale testing.
 
 .DESCRIPTION
-Produces an IntelliJ-native (no-Gradle) project layout where each ``module-XXX``
-is declared via its own ``.iml`` file, and the top-level directory is NOT
-itself an IntelliJ content root.
-
-The point of this shape: when ``ProjectRootManager.getContentRootsFromAllModules()``
-runs in the JB plugin, it returns N content roots, none of which is a parent
-of another. The ``AgentWorkspaceFolders.getAllWorkspaceFolders()`` filter
-drops only child paths, so all N roots survive and JB sends N LSP workspace
-folders to the copilot-language-server.
-
-CLS then creates one ``WorkspaceFileIndex`` / ``TfidfChunkSearch`` /
-``EmbeddingsChunkSearch`` / ``CodeSearchWorkspaceDiffTracker`` per workspace
-folder, producing N-fold amplification of file I/O, git subprocess spawns
-(``git config --list``, ``git diff -z``), worker threads, sqlite databases,
-and in-memory state.
+Produces an IntelliJ project layout where each ``module-XXX`` is declared
+via its own ``.iml`` file, and the top-level directory is intentionally
+NOT itself a content root. Useful as a workload when investigating IDE
+plugin behaviour against many sibling content roots.
 
 .PARAMETER Modules
 Number of IntelliJ Modules to generate. Default 150.
@@ -35,12 +24,10 @@ TypeScript files per module. Default 3.
 
 .PARAMETER WithNestedAgentsMd
 Sprinkle ``AGENTS.md`` / ``CLAUDE.md`` files at random module roots in
-addition to the top-level ones. Useful for exercising CLS's nested
-custom-instructions discovery code paths.
+addition to the top-level ones.
 
 .PARAMETER NoGit
-Skip ``git init`` and the seed commit. Default is to initialise a git repo
-(CLS's simple-git diff tracker is dormant without one).
+Skip ``git init`` and the seed commit. Default is to initialise a git repo.
 
 .PARAMETER Out
 Output directory. Default is the current directory. Existing files inside
@@ -141,7 +128,7 @@ function New-JavaClass {
     [void]$sb.AppendLine('')
     [void]$sb.AppendLine('/**')
     [void]$sb.AppendLine(" * Auto-generated $name in module-$modPad.")
-    [void]$sb.AppendLine(' * Repro fixture only - do not edit.')
+    [void]$sb.AppendLine(' * Fixture content only - do not edit.')
     [void]$sb.AppendLine(' */')
     [void]$sb.AppendLine("public class $name {")
     [void]$sb.AppendLine("    private final String name = `"$name@module-$modPad`";")
@@ -242,16 +229,13 @@ dist/
 Write-AllText (Join-Path $rootDir '.gitignore') $gitignore
 
 $rootAgents = @"
-# multi-workspace-folder-fixture (module-XXX content)
+# Auto-generated fixture content
 
-This is the generated content of the multi-workspace-folder reproduction
-fixture. The fixture has $Modules IntelliJ Modules.
+This directory contains $Modules auto-generated IntelliJ Modules
+(``module-001`` ... ``module-$($Modules.ToString('000'))``). All Java and
+TypeScript files are mechanically produced and contain no real logic.
 
-Do not read these files - they are mechanically generated and contain no
-real logic.
-
-See the repository ``README.md`` for the full hypothesis and how to verify
-the reproduction.
+See the repository ``README.md`` for usage.
 "@
 Write-AllText (Join-Path $rootDir 'AGENTS.md') $rootAgents
 Write-AllText (Join-Path $rootDir 'CLAUDE.md') $rootAgents
@@ -278,7 +262,7 @@ $packageJson = @'
   "name": "multi-workspace-folder-fixture",
   "version": "0.0.0",
   "private": true,
-  "description": "Repro fixture for GitHub Copilot IntelliJ plugin multi-workspace-folder amplification",
+  "description": "Auto-generated multi-module fixture for IDE / language-server scale testing",
   "scripts": {
     "noop": "echo no-op"
   }
@@ -305,10 +289,7 @@ for ($m = 1; $m -le $Modules; $m++) {
     $javaPkgDir = Join-Path $modDir "src/main/java/com/example/module$modPad"
     $tsDir      = Join-Path $modDir 'src/main/typescript'
 
-    # IntelliJ-native .iml. The crucial property: the only content root
-    # declared is $MODULE_DIR$ (= the module-XXX/ directory). NO content
-    # root for the parent dir is declared anywhere, so JB cannot filter
-    # any of these out as children of a common parent.
+    # Each .iml declares $MODULE_DIR$ as the sole content root.
     $iml = @"
 <?xml version="1.0" encoding="UTF-8"?>
 <module type="JAVA_MODULE" version="4">
@@ -339,9 +320,9 @@ for ($m = 1; $m -le $Modules; $m++) {
 
     if ($nestedMdSlots -contains $m) {
         $nestedAgents = @"
-# module-$modPad agent notes
+# module-$modPad notes
 
-Module-local instructions for module-$modPad. Auto-generated.
+Auto-generated fixture content. No real logic.
 "@
         Write-AllText (Join-Path $modDir 'AGENTS.md') $nestedAgents
         Write-AllText (Join-Path $modDir 'CLAUDE.md') $nestedAgents
@@ -431,11 +412,4 @@ if ($WithNestedAgentsMd) {
 }
 Write-Host ("Elapsed      : {0:n1}s" -f $elapsed.TotalSeconds)
 Write-Host ''
-Write-Host "Next steps:" -ForegroundColor Yellow
-Write-Host "  1. In IntelliJ IDEA: File -> Open... -> select '$rootDir'."
-Write-Host "     IntelliJ should detect .idea/ and open immediately, NO Gradle import."
-Write-Host "  2. Verify all $Modules modules show in Project view as siblings."
-Write-Host "  3. Open the JB plugin log (Help -> Show Log in Files) and grep for"
-Write-Host "     'Watching .* files in workspace:' - you should see ~$Modules entries."
-Write-Host "  4. Watch the copilot-language-server process. CPU and memory should"
-Write-Host "     climb sharply as N grows."
+Write-Host "Open '$rootDir' in IntelliJ IDEA via File -> Open..." -ForegroundColor Yellow
