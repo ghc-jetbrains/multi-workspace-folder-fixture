@@ -1,0 +1,7 @@
+# Strictly user-local IntelliJ runtime state - safe to ignore.
+workspace.xml
+usage.statistics.xml
+shelf/
+dictionaries/
+tasks.xml
+uiDesigner.xml
