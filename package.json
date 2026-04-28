@@ -1,0 +1,9 @@
+{
+  "name": "multi-workspace-folder-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Auto-generated multi-module fixture for IDE / language-server scale testing",
+  "scripts": {
+    "noop": "echo no-op"
+  }
+}

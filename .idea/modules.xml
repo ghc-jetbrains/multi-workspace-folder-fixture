@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/module-001/module-001.iml" filepath="$PROJECT_DIR$/module-001/module-001.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-002/module-002.iml" filepath="$PROJECT_DIR$/module-002/module-002.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-003/module-003.iml" filepath="$PROJECT_DIR$/module-003/module-003.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-004/module-004.iml" filepath="$PROJECT_DIR$/module-004/module-004.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-005/module-005.iml" filepath="$PROJECT_DIR$/module-005/module-005.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-006/module-006.iml" filepath="$PROJECT_DIR$/module-006/module-006.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-007/module-007.iml" filepath="$PROJECT_DIR$/module-007/module-007.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-008/module-008.iml" filepath="$PROJECT_DIR$/module-008/module-008.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-009/module-009.iml" filepath="$PROJECT_DIR$/module-009/module-009.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-010/module-010.iml" filepath="$PROJECT_DIR$/module-010/module-010.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-011/module-011.iml" filepath="$PROJECT_DIR$/module-011/module-011.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-012/module-012.iml" filepath="$PROJECT_DIR$/module-012/module-012.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-013/module-013.iml" filepath="$PROJECT_DIR$/module-013/module-013.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-014/module-014.iml" filepath="$PROJECT_DIR$/module-014/module-014.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-015/module-015.iml" filepath="$PROJECT_DIR$/module-015/module-015.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-016/module-016.iml" filepath="$PROJECT_DIR$/module-016/module-016.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-017/module-017.iml" filepath="$PROJECT_DIR$/module-017/module-017.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-018/module-018.iml" filepath="$PROJECT_DIR$/module-018/module-018.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-019/module-019.iml" filepath="$PROJECT_DIR$/module-019/module-019.iml" />
+      <module fileurl="file://$PROJECT_DIR$/module-020/module-020.iml" filepath="$PROJECT_DIR$/module-020/module-020.iml" />
+    </modules>
+  </component>
+</project>
